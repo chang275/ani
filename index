@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Mission Brief - Aniq</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide icons -->
+    <script src="https://unpkg.com/lucide-react@latest/dist/lucide-react.js"></script>
+    <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+    <!-- Configure Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                    }
+                },
+            },
+        }
+    </script>
+    <!-- Simple component to render icons -->
+    <script type="text/babel">
+        const { default: lucide } = window.lucideReact;
+        const e = React.createElement;
+
+        const Icon = ({ name, ...props }) => {
+            const iconNode = lucide[name];
+            if (!iconNode) return null;
+            return e(iconNode, props);
+        };
+        
+        const iconElements = document.querySelectorAll('.lucide-icon');
+        iconElements.forEach(el => {
+            const name = el.getAttribute('data-name');
+            const props = {
+                className: el.getAttribute('class'),
+                size: el.getAttribute('size') || 24,
+                color: el.getAttribute('color') || 'currentColor',
+            };
+            ReactDOM.render(e(Icon, { name, ...props }), el);
+        });
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom styles for the numbered list */
+        .mission-item {
+            counter-increment: mission-counter;
+        }
+        .mission-item::before {
+            content: '0' counter(mission-counter);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #e0f2fe; /* brand-100 */
+        }
+        @media (min-width: 768px) {
+            .mission-item::before {
+                font-size: 3rem;
+                position: absolute;
+                left: 0;
+                top: 0;
+                line-height: 1;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- Header -->
+    <header class="bg-brand-800 text-white p-12 rounded-b-3xl">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">Welcome, Aniq.</h1>
+            <p class="text-xl md:text-2xl text-brand-200 max-w-2xl mx-auto">
+                Your mission brief for Day One has arrived. After all this time, we’re thrilled to <strong class="text-white">finally</strong> have you on board as our new <strong class="text-white">Head of Banking Operations</strong>.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto p-6 md:p-12">
+
+        <!-- Section 1: The Briefing -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-brand-900 mb-8 text-center">The Briefing</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                
+                <!-- Card: Logistics -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                    <div class="lucide-icon text-brand-600 mb-3" data-name="CalendarClock" size="32"></div>
+                    <h3 class="text-xl font-semibold mb-2">Logistics</h3>
+                    <p class="text-gray-600"><strong>Arrival:</strong> 08:30</p>
+                    <p class="text-gray-600"><strong>Team Start:</strong> 08:50</p>
+                    <p class="text-gray-600 mt-2"><strong>Location:</strong> F4, Sutton Yard, Goswell Rd., London EC1V 7EN</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=F4,+Sutton+Yard,+Goswell+Rd.,+London+EC1V+7EN" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:text-brand-800 font-medium inline-block mt-2">
+                        View on Map &rarr;
+                    </a>
+                </div>
+
+                <!-- Card: Dress Code -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                    <div class="lucide-icon text-brand-600 mb-3" data-name="UserCheck" size="32"></div>
+                    <h3 class="text-xl font-semibold mb-2">Dress Code</h3>
+                    <p class="text-gray-600">Smart business-casual. Sharp enough for the City, comfortable enough to lead in.</p>
+                </div>
+
+                <!-- Card: Your Kit -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                    <div class="lucide-icon text-brand-600 mb-3" data-name="Laptop" size="32"></div>
+                    <h3 class="text-xl font-semibold mb-2">Your Kit</h3>
+                    <p class="text-gray-600">Please bring your <strong>laptop</strong> and a <strong>photo ID</strong> for building access.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Your Mission -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-brand-900 mb-8 text-center">Your Mission</h2>
+            <p class="text-center text-lg text-gray-600 mb-12 max-w-2xl mx-auto">This is where you come in. Your executive role is pivotal in shaping our next phase, focusing on three core strategic pillars.</p>
+            
+            <ol class="space-y-12">
+                <!-- Mission 1 -->
+                <li class="mission-item md:relative md:pl-20">
+                    <h3 class="text-2xl font-semibold mb-3">Establish the Shared Services Division</h3>
+                    <p class="text-gray-700 text-lg">This is priority one. You will lead the design and creation of our new Shared Services division from the ground up. As a key executive voice, you will be pivotal in shaping its culture and creating a scalable engine for the entire business.</p>
+                </li>
+                <!-- Mission 2 -->
+                <li class="mission-item md:relative md:pl-20">
+                    <h3 class="text-2xl font-semibold mb-3">Achieve Banking & CTSI Readiness</h3>
+                    <p class="text-gray-700 text-lg">You'll take strategic ownership of getting us 'banking ready' and 'CTSI ready.' This involves a full review of our current state and developing the high-level blueprint for future scale, compliance, and operational resilience.</p>
+                </li>
+                <!-- Mission 3 -->
+                <li class="mission-item md:relative md:pl-20">
+                    <h3 class="text-2xl font-semibold mb-3">Drive the Strategic Rebrand</h3>
+                    <p class="text-gray-700 text-lg">As we undergo a major rebrand, you will work closely with Geoff, providing critical input from an operational and banking perspective to ensure our new brand is fully aligned with our core capabilities and market-ready.</p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Section 3: How We Roll -->
+        <section class="mb-16 bg-white rounded-2xl shadow-lg border border-gray-100 p-8 md:p-12">
+            <h2 class="text-3xl font-bold text-brand-900 mb-8 text-center">How We Roll</h2>
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <div>
+                    <div class="lucide-icon text-brand-600 mb-3 mx-auto" data-name="Search" size="40"></div>
+                    <h3 class="text-xl font-semibold mb-2">We're Curious</h3>
+                    <p class="text-gray-600">We ask questions, challenge assumptions, and are always learning.</p>
+                </div>
+                <div>
+                    <div class="lucide-icon text-brand-600 mb-3 mx-auto" data-name="Users" size="40"></div>
+                    <h3 class="text-xl font-semibold mb-2">We're Collaborative</h3>
+                    <p class="text-gray-600">Great ideas can come from anywhere. We build together.</p>
+                </div>
+                <div>
+                    <div class="lucide-icon text-brand-600 mb-3 mx-auto" data-name="TrendingUp" size="40"></div>
+                    <h3 class="text-xl font-semibold mb-2">We're Bold</h3>
+                    <p class="text-gray-600">We're not here to play it safe. We're here to make a difference.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 4: Your First 24 Hours -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-brand-900 mb-8 text-center">Your First 24 Hours</h2>
+            <div classs="max-w-3xl mx-auto">
+                <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4 text-center">
+                    <!-- Morning -->
+                    <div class="flex-1">
+                        <h4 class="text-xl font-semibold text-gray-800">Morning</h4>
+                        <p class="text-gray-600">Welcome & Key Leadership 1:1s (inc. Geoff)</p>
+                    </div>
+                    <div class="lucide-icon text-brand-400" data-name="ArrowRight" size="24"></div>
+                    <!-- Midday -->
+                    <div class="flex-1">
+                        <h4 class="text-xl font-semibold text-gray-800">Midday</h4>
+                        <p class="text-gray-600">Lunch with the Leadership Team</p>
+                    </div>
+                    <div class="lucide-icon text-brand-400" data-name="ArrowRight" size="24"></div>
+                    <!-- Afternoon -->
+                    <div class="flex-1">
+                        <h4 class="text-xl font-semibold text-gray-800">Afternoon</h4>
+                        <p class="text-gray-600">Strategic Deep Dive: Rebrand, Banking Readiness & Shared Services Kick-off</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center p-12 text-gray-500 bg-gray-100 border-t border-gray-200">
+        <p class="text-2xl font-bold text-brand-800 mb-4">See you in the morning.</p>
+        <p>&copy; 2025 iknowa. The mission begins.</p>
+    </footer>
+
+    <!-- This script renders the icons after the page loads -->
+    <script type="text/babel">
+        const iconElementsOnLoad = document.querySelectorAll('.lucide-icon');
+        iconElementsOnLoad.forEach(el => {
+            const name = el.getAttribute('data-name');
+            const props = {
+                className: el.getAttribute('class').replace('lucide-icon', ''),
+                size: el.getAttribute('size') || 24,
+                color: el.getAttribute('color') || 'currentColor',
+                strokeWidth: el.getAttribute('strokeWidth') || 2
+            };
+            ReactDOM.render(e(Icon, { name, ...props }), el);
+        });
+    </script>
+</body>
+</html>
+
+
